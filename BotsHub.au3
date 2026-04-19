@@ -64,6 +64,7 @@
 #include 'src/missions/Froggy.au3'
 #include 'src/missions/GlintChallenge.au3'
 #include 'src/missions/MinisterialCommendations.au3'
+#include 'src/missions/MinisterialCommendations2.au3'
 #include 'src/missions/NexusChallenge.au3'
 #include 'src/missions/SoO.au3'
 #include 'src/missions/SunspearArmor.au3'
@@ -527,6 +528,7 @@ Func FillFarmMap()
 	AddFarmToFarmMap(	'Luxon',						LuxonFactionFarm,				10,					$LUXONS_FARM_DURATION)
 	AddFarmToFarmMap(	'Mantids',						MantidsFarm,					5,					$MANTIDS_FARM_DURATION)
 	AddFarmToFarmMap(	'Ministerial Commendations',	MinisterialCommendationsFarm,	5,					$COMMENDATIONS_FARM_DURATION)
+	;AddFarmToFarmMap(	'WoC Assassin',					AWMinisterialCommendationsFarm,	5,					$AW_COMMENDATIONS_FARM_DURATION)
 	AddFarmToFarmMap(	'Minotaurs',					MinotaursFarm,					5,					$MINOTAURS_FARM_DURATION)
 	AddFarmToFarmMap(	'Nexus Challenge',				NexusChallengeFarm,				5,					$NEXUS_CHALLENGE_FARM_DURATION)
 	AddFarmToFarmMap(	'Norn',							NornTitleFarm,					5,					$NORN_FARM_DURATION)
