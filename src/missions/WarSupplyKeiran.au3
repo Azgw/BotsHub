@@ -78,7 +78,7 @@ $warsupply_fight_options['skillsCostMap']		= $KEIRAN_SKILLS_COSTS_MAP
 Global Const $AGENTID_PLAYER = 2
 ; in Auspicious Beginnings location, the agent ID of Miku is always assigned to 3 (can be accessed in GWToolbox)
 Global Const $AGENTID_MIKU = 3
-Global Const $MODELID_MIKU = 8433
+Global Const $MODELID_MIKU = 9925
 
 Global $warsupply_farm_setup = False
 
@@ -163,7 +163,7 @@ EndFunc
 Func EnterAuspiciousBeginningsQuest()
 	If GetMapID() <> $ID_HALL_OF_MONUMENTS Then Return $FAIL
 	; hexadecimal code of dialog id to start Auspicious Beginnings quest
-	Local $questDialogID = 0x64B
+	Local $questDialogID = 0x65A
 	Info('Entering Auspicious Beginnings quest')
 	SwitchToKeiranBowToEnterQuest()
 	MoveTo(-6445, 6415)

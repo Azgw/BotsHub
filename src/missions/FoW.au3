@@ -35,7 +35,7 @@ Global Const $FOW_FARM_INFORMATIONS = 'For best results, do not cheap out on her
 	& 'If you add a summon to this farm, do it so that it despawned once at forest of the wailing lord'
 Global Const $FOW_FARM_DURATION = 75 * 60 * 1000
 
-Global Const $SHARD_WOLF_MODELID = 2835
+Global Const $SHARD_WOLF_MODELID = 2886
 Global Const $ID_FOW_UNHOLY_TEXTS = 2619
 
 Global $fow_farm_setup = False
