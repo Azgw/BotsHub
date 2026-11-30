@@ -104,7 +104,7 @@ EndFunc
 Func UseTunnelsOfTheForsakenConsumables()
 	UseSummoningStone()
 	UseConsumableIfBuffMissing($ID_BIRTHDAY_CUPCAKE, $ID_BIRTHDAY_CUPCAKE_EFFECT)
-	UseConsumableIfBuffMissing(ID_GOLDEN_EGG, $ID_GOLDEN_EGG_EFFECT)
+	UseConsumableIfBuffMissing($ID_GOLDEN_EGG, $ID_GOLDEN_EGG_EFFECT)
 EndFunc
 
 
