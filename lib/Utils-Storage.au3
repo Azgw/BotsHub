@@ -36,6 +36,21 @@ Global $trade_town = $ID_EYE_OF_THE_NORTH
 
 
 #Region Inventory Management
+;~ Travel to the trade town, or to Embark Beach if the trade town is not accessible
+;~ (during festivals, a decorated town is locked until the character has visited it - Embark Beach is never decorated)
+;~ The town that worked is kept as trade town until the bot is restarted
+Func TravelToTradeTown()
+	If TravelToOutpost($trade_town, $district_name) == $SUCCESS Then Return $SUCCESS
+	If $trade_town <> $ID_EMBARK_BEACH And TravelToOutpost($ID_EMBARK_BEACH, $district_name) == $SUCCESS Then
+		Notice('Using Embark Beach as trade town')
+		$trade_town = $ID_EMBARK_BEACH
+		Return $SUCCESS
+	EndIf
+	Error('Could not travel to any trade town, inventory management skipped')
+	Return $FAIL
+EndFunc
+
+
 ;~ Function to deal with inventory before farm run
 Func InventoryManagementBeforeRun()
 	; Clarity rename
@@ -51,6 +66,8 @@ Func InventoryManagementBeforeRun()
 	; 8-Balance character gold level
 	; 9-Buy ectoplasm/obsidian with surplus
 	; 10-Store items
+	; Selling and storing outside of a town would do nothing, or walk the character through enemies
+	If TravelToTradeTown() == $FAIL Then Return $PAUSE
 	If $cache['Store items.Unidentified gold items'] And HasGoldUnidentifiedItems() Then
 		If GetMapType() <> $ID_OUTPOST Then TravelToOutpost($trade_town, $district_name)
 		StoreItemsInXunlaiStorage(IsUnidentifiedGoldItem)
@@ -128,7 +145,7 @@ Func InventoryManagementMidRun()
 	Local Static $salvageKits = [$ID_SALVAGE_KIT, $ID_SALVAGE_KIT_2]
 	If GetInventoryKitCount($superiorIdentificationKits) < 1 Or GetInventoryKitCount($salvageKits) < 1 Then
 		Info('Buying kits for passive inventory management')
-		TravelToOutpost($trade_town, $district_name)
+		If TravelToTradeTown() == $FAIL Then Return False
 		; Since we are in trade town, might as well clear inventory
 		InventoryManagementBeforeRun()
 		BuyKitsForMidRun()
