@@ -75,6 +75,7 @@ EndFunc
 ;~ Print to console with timestamp
 ;~ LOGLEVEL= 0-Debug, 1-Info, 2-Notice, 3-Warning, 4-Error
 Func Out($TEXT, $LOGLEVEL = 1)
+	ConsoleWrite(@HOUR & ':' & @MIN & ':' & @SEC & ' [' & $LOGLEVEL & '] ' & $TEXT & @CRLF)
 	If $LOGLEVEL >= $log_level Then
 		Local $logColor
 		Switch $LOGLEVEL
@@ -92,4 +93,13 @@ Func Out($TEXT, $LOGLEVEL = 1)
 		_GUICtrlRichEdit_SetCharColor($log_console, $logColor)
 		_GUICtrlRichEdit_AppendText($log_console, @HOUR & ':' & @MIN & ':' & @SEC & ' - ' & $TEXT & @CRLF)
 	EndIf
+EndFunc
+
+
+;~ Diagnostic: write the item about to be handled to stdout (kept by botshub-log.au3)
+Func TraceItem($step, $item)
+	If DllStructGetData($item, 'ID') == 0 Then Return
+	ConsoleWrite(@HOUR & ':' & @MIN & ':' & @SEC & ' [item] ' & $step & ' ID=' & DllStructGetData($item, 'ID') & ' model=' & DllStructGetData($item, 'ModelID') _
+		& ' type=' & DllStructGetData($item, 'Type') & ' rarity=' & GetRarity($item) & ' interaction=' & Hex(DllStructGetData($item, 'Interaction')) _
+		& ' value=' & DllStructGetData($item, 'Value') & ' mods=' & GetModStruct($item) & @CRLF)
 EndFunc

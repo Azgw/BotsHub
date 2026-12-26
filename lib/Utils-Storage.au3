@@ -851,6 +851,7 @@ Func SellItemsToMerchant($shouldSellItem = DefaultShouldSellItem, $dryRun = Fals
 		Local $bag = GetBag($bagIndex)
 		For $i = 1 To DllStructGetData($bag, 'slots')
 			$item = GetItemBySlot($bagIndex, $i)
+			TraceItem('sell ' & $bagIndex & ':' & $i, $item)
 			$itemID = DllStructGetData($item, 'ModelID')
 			If $itemID <> 0 Then
 				If $shouldSellItem($item) Then
@@ -1216,6 +1217,7 @@ Func IdentifyItems($buyKit = True)
 		Local $item
 		For $i = 1 To DllStructGetData($bag, 'slots')
 			$item = GetItemBySlot($bagIndex, $i)
+			TraceItem('identify ' & $bagIndex & ':' & $i, $item)
 			If DllStructGetData($item, 'ID') == 0 Then ContinueLoop
 			If Not IsIdentified($item) Then
 				Local $rarity = GetRarity($item)
@@ -1275,6 +1277,7 @@ Func SalvageItems($buyKit = True)
 		Local $bagSize = DllStructGetData(GetBag($bagIndex), 'slots')
 		For $slot = 1 To $bagSize
 			Local $item = GetItemBySlot($bagIndex, $slot)
+			TraceItem('salvage ' & $bagIndex & ':' & $slot, $item)
 			If DllStructGetData($item, 'ID') = 0 Then ContinueLoop
 
 			Local $itemID = DllStructGetData($item, 'ModelID')
@@ -1464,6 +1467,7 @@ Func StoreItemsInXunlaiStorage($shouldStoreItem = DefaultShouldStoreItem)
 		Local $bag = GetBag($bagIndex)
 		For $i = 1 To DllStructGetData($bag, 'slots')
 			$item = GetItemBySlot($bagIndex, $i)
+			TraceItem('store ' & $bagIndex & ':' & $i, $item)
 			$itemID = DllStructGetData($item, 'ModelID')
 			If $itemID <> 0 And $shouldStoreItem($item) Then
 				Debug('Moving ' & $bagIndex & ':' & $i)
@@ -1645,6 +1649,7 @@ Func PickUpItems($survivalFunction = Null, $shouldPickItem = DefaultShouldPickIt
 
 		$agentID = DllStructGetData($agent, 'ID')
 		$item = GetItemByAgentID($agentID)
+		TraceItem('loot', $item)
 
 		If ($shouldPickItem($item)) Then
 			If $survivalFunction <> Null Then $survivalFunction()
